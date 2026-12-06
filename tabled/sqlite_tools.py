@@ -41,6 +41,7 @@ def _import_duckdb():
         ) from e
     return duckdb
 
+
 # Core / standard SQLite database extensions
 SQLITE_EXTENSIONS_CORE = [
     ".db",
