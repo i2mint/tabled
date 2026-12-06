@@ -89,6 +89,26 @@ Encode a value based on the extension of the key.
 
 Add extension-based encoding and decoding to a store.
 
+The store is any bytes store, so the out-of-the-box ones are dol’s: `Files` for a local
+folder and `ZipFiles` for a zip archive you can also write to (`FilesOfZip` to only read).
+No store class of our own is needed:
+
+```pycon
+>>> import tempfile, os
+>>> import pandas as pd
+>>> from dol import Files
+>>> from dol.zipfiledol import ZipFiles
+>>> df = pd.DataFrame({"a": [1, 2], "b": ["x", "y"]})
+>>> folder = extension_based_wrap(Files(tempfile.mkdtemp()))
+>>> folder["t.csv"] = df  # written as csv bytes, because of the key's extension
+>>> folder["t.csv"].equals(df)
+True
+>>> archive = extension_based_wrap(ZipFiles(os.path.join(tempfile.mkdtemp(), "t.zip")))
+>>> archive["sub/t.json"] = df
+>>> archive["sub/t.json"].shape
+(2, 2)
+```
+
 ### tabled.wrappers.file_extension(key)
 
 Get the file extension from a key

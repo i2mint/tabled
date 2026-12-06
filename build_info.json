@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-06T07:02:32Z",
+  "built_at": "2026-12-06T11:25:53Z",
   "package": {
     "name": "tabled",
-    "version": "0.1.35",
+    "version": "0.1.36",
     "display_name": "tabled",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "b5af2bab29ca8561afbb85c399250048f3d8891c",
-    "short_commit": "b5af2ba",
+    "commit": "36d6367521861ab0c775e07bb2da98d2cf97d856",
+    "short_commit": "36d6367",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/tabled",
-    "commit_url": "https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c",
+    "commit_url": "https://github.com/i2mint/tabled/commit/36d6367521861ab0c775e07bb2da98d2cf97d856",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/tabled",
-    "sha": "b5af2bab29ca8561afbb85c399250048f3d8891c",
+    "sha": "36d6367521861ab0c775e07bb2da98d2cf97d856",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47620712323",
-    "run_url": "https://github.com/i2mint/tabled/actions/runs/47620712323",
+    "run_id": "47643633619",
+    "run_url": "https://github.com/i2mint/tabled/actions/runs/47643633619",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.35",
-    "relation": "same",
+    "latest": "0.1.37",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/tabled && cd tabled\ngit checkout b5af2bab29ca8561afbb85c399250048f3d8891c\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/tabled && cd tabled\ngit checkout 36d6367521861ab0c775e07bb2da98d2cf97d856\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.36) is behind the latest release on PyPI (0.1.37): `pip install tabled` gives newer code than these docs describe."
+    ]
   }
 }

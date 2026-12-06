@@ -1,4 +1,4 @@
-> built 2026-12-06 07:02 UTC from b5af2ba (master) · tabled 0.1.35. Details: build_info.json
+> built 2026-12-06 11:25 UTC from 36d6367 (master) · tabled 0.1.36. Details: build_info.json
 
 # index.html.md
 
@@ -2583,6 +2583,26 @@ Encode a value based on the extension of the key.
 
 Add extension-based encoding and decoding to a store.
 
+The store is any bytes store, so the out-of-the-box ones are dol’s: `Files` for a local
+folder and `ZipFiles` for a zip archive you can also write to (`FilesOfZip` to only read).
+No store class of our own is needed:
+
+```pycon
+>>> import tempfile, os
+>>> import pandas as pd
+>>> from dol import Files
+>>> from dol.zipfiledol import ZipFiles
+>>> df = pd.DataFrame({"a": [1, 2], "b": ["x", "y"]})
+>>> folder = extension_based_wrap(Files(tempfile.mkdtemp()))
+>>> folder["t.csv"] = df  # written as csv bytes, because of the key's extension
+>>> folder["t.csv"].equals(df)
+True
+>>> archive = extension_based_wrap(ZipFiles(os.path.join(tempfile.mkdtemp(), "t.zip")))
+>>> archive["sub/t.json"] = df
+>>> archive["sub/t.json"].shape
+(2, 2)
+```
+
 ### tabled.wrappers.file_extension(key)
 
 Get the file extension from a key
@@ -2745,16 +2765,18 @@ True
 
 # About this build
 
-This documentation was built on **2026-12-06 07:02 UTC** from commit <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c"><code>b5af2ba</code></a> on branch <code>master</code>, for **tabled 0.1.35** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 11:25 UTC** from commit <a href="https://github.com/i2mint/tabled/commit/36d6367521861ab0c775e07bb2da98d2cf97d856"><code>36d6367</code></a> on branch <code>master</code>, for **tabled 0.1.36** (from <code>pyproject.toml</code>).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.36) is behind the latest release on PyPI (0.1.37): `pip install tabled` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c"><code>b5af2bab29ca8561afbb85c399250048f3d8891c</code></a> |
+| Commit              | <a href="https://github.com/i2mint/tabled/commit/36d6367521861ab0c775e07bb2da98d2cf97d856"><code>36d6367521861ab0c775e07bb2da98d2cf97d856</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -2765,9 +2787,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/tabled</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/tabled/actions/runs/47620712323">47620712323</a>        |
+| Run          | <a href="https://github.com/i2mint/tabled/actions/runs/47643633619">47643633619</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>b5af2bab29ca8561afbb85c399250048f3d8891c</code> (in the history of the built commit) |
+| Event commit | <code>36d6367521861ab0c775e07bb2da98d2cf97d856</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -2792,13 +2814,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/tabled/0.1.35/">0.1.35</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/tabled/0.1.37/">0.1.37</a>, newer than the documented version (0.1.36).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/tabled && cd tabled
-git checkout b5af2bab29ca8561afbb85c399250048f3d8891c
+git checkout 36d6367521861ab0c775e07bb2da98d2cf97d856
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

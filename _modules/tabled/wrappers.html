@@ -689,106 +689,125 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="513">    <span class="n">extension_to_decoder</span><span class="o">=</span><span class="n">extension_to_decoder</span><span class="p">,</span>
 </span><span data-line="514">    <span class="n">extension_to_encoder</span><span class="o">=</span><span class="n">extension_to_encoder</span><span class="p">,</span>
 </span><span data-line="515"><span class="p">):</span>
-</span><span data-line="516"><span class="w">    </span><span class="sd">"""Add extension-based encoding and decoding to a store."""</span>
-</span><span data-line="517">    <span class="k">return</span> <span class="n">wrap_kvs</span><span class="p">(</span>
-</span><span data-line="518">        <span class="n">store</span><span class="p">,</span>
-</span><span data-line="519">        <span class="n">postget</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span>
-</span><span data-line="520">            <span class="n">extension_based_decoding</span><span class="p">,</span> <span class="n">extension_to_decoder</span><span class="o">=</span><span class="n">extension_to_decoder</span>
-</span><span data-line="521">        <span class="p">),</span>
-</span><span data-line="522">        <span class="n">preset</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span>
-</span><span data-line="523">            <span class="n">extension_based_encoding</span><span class="p">,</span> <span class="n">extension_to_encoder</span><span class="o">=</span><span class="n">extension_to_encoder</span>
-</span><span data-line="524">        <span class="p">),</span>
-</span><span data-line="525">    <span class="p">)</span></div>
+</span><span data-line="516"><span class="w">    </span><span class="sd">"""Add extension-based encoding and decoding to a store.</span>
+</span><span data-line="517">
+</span><span data-line="518"><span class="sd">    The store is any bytes store, so the out-of-the-box ones are dol's: ``Files`` for a local</span>
+</span><span data-line="519"><span class="sd">    folder and ``ZipFiles`` for a zip archive you can also write to (``FilesOfZip`` to only read).</span>
+</span><span data-line="520"><span class="sd">    No store class of our own is needed:</span>
+</span><span data-line="521">
+</span><span data-line="522"><span class="sd">    &gt;&gt;&gt; import tempfile, os</span>
+</span><span data-line="523"><span class="sd">    &gt;&gt;&gt; import pandas as pd</span>
+</span><span data-line="524"><span class="sd">    &gt;&gt;&gt; from dol import Files</span>
+</span><span data-line="525"><span class="sd">    &gt;&gt;&gt; from dol.zipfiledol import ZipFiles</span>
+</span><span data-line="526"><span class="sd">    &gt;&gt;&gt; df = pd.DataFrame({"a": [1, 2], "b": ["x", "y"]})</span>
+</span><span data-line="527"><span class="sd">    &gt;&gt;&gt; folder = extension_based_wrap(Files(tempfile.mkdtemp()))</span>
+</span><span data-line="528"><span class="sd">    &gt;&gt;&gt; folder["t.csv"] = df  # written as csv bytes, because of the key's extension</span>
+</span><span data-line="529"><span class="sd">    &gt;&gt;&gt; folder["t.csv"].equals(df)</span>
+</span><span data-line="530"><span class="sd">    True</span>
+</span><span data-line="531"><span class="sd">    &gt;&gt;&gt; archive = extension_based_wrap(ZipFiles(os.path.join(tempfile.mkdtemp(), "t.zip")))</span>
+</span><span data-line="532"><span class="sd">    &gt;&gt;&gt; archive["sub/t.json"] = df</span>
+</span><span data-line="533"><span class="sd">    &gt;&gt;&gt; archive["sub/t.json"].shape</span>
+</span><span data-line="534"><span class="sd">    (2, 2)</span>
+</span><span data-line="535"><span class="sd">    """</span>
+</span><span data-line="536">    <span class="k">return</span> <span class="n">wrap_kvs</span><span class="p">(</span>
+</span><span data-line="537">        <span class="n">store</span><span class="p">,</span>
+</span><span data-line="538">        <span class="n">postget</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span>
+</span><span data-line="539">            <span class="n">extension_based_decoding</span><span class="p">,</span> <span class="n">extension_to_decoder</span><span class="o">=</span><span class="n">extension_to_decoder</span>
+</span><span data-line="540">        <span class="p">),</span>
+</span><span data-line="541">        <span class="n">preset</span><span class="o">=</span><span class="n">partial</span><span class="p">(</span>
+</span><span data-line="542">            <span class="n">extension_based_encoding</span><span class="p">,</span> <span class="n">extension_to_encoder</span><span class="o">=</span><span class="n">extension_to_encoder</span>
+</span><span data-line="543">        <span class="p">),</span>
+</span><span data-line="544">    <span class="p">)</span></div>
 
-</span><span data-line="526">
-</span><span data-line="527">
-</span><span data-line="528"><span class="n">extension_based_wrap</span><span class="o">.</span><span class="n">dflt_extension_to_decoder</span> <span class="o">=</span> <span class="n">extension_to_decoder</span>
-</span><span data-line="529"><span class="n">extension_based_wrap</span><span class="o">.</span><span class="n">dflt_extension_to_encoder</span> <span class="o">=</span> <span class="n">extension_to_encoder</span>
-</span><span data-line="530">
-</span><span data-line="531">
+</span><span data-line="545">
+</span><span data-line="546">
+</span><span data-line="547"><span class="n">extension_based_wrap</span><span class="o">.</span><span class="n">dflt_extension_to_decoder</span> <span class="o">=</span> <span class="n">extension_to_decoder</span>
+</span><span data-line="548"><span class="n">extension_based_wrap</span><span class="o">.</span><span class="n">dflt_extension_to_encoder</span> <span class="o">=</span> <span class="n">extension_to_encoder</span>
+</span><span data-line="549">
+</span><span data-line="550">
 <div class="viewcode-block" id="resolve_to_dataframe">
 <a class="viewcode-back" href="../../_autosummary/tabled.wrappers.html#tabled.wrappers.resolve_to_dataframe">[docs]</a>
-</span><span data-line="532"><span class="k">def</span><span class="w"> </span><span class="nf">resolve_to_dataframe</span><span class="p">(</span>
-</span><span data-line="533">    <span class="n">data</span><span class="p">,</span>
-</span><span data-line="534">    <span class="n">ext</span><span class="p">:</span> <span class="n">Extension</span><span class="p">,</span>
-</span><span data-line="535">    <span class="n">ext_mapping</span><span class="p">:</span> <span class="n">Mapping</span> <span class="o">=</span> <span class="n">extension_to_decoder</span><span class="p">,</span>
-</span><span data-line="536">    <span class="o">**</span><span class="n">extra_decoder_kwargs</span><span class="p">,</span>
-</span><span data-line="537"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-</span><span data-line="538"><span class="w">    </span><span class="sd">"""Get a dataframe from a (data, ext) pair"""</span>
-</span><span data-line="539">    <span class="k">if</span> <span class="n">ext</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"."</span><span class="p">):</span>
-</span><span data-line="540">        <span class="n">ext</span> <span class="o">=</span> <span class="n">ext</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-</span><span data-line="541">    <span class="n">decoder</span> <span class="o">=</span> <span class="n">key_func_mapping</span><span class="p">(</span>
-</span><span data-line="542">        <span class="n">ext</span><span class="p">,</span>
-</span><span data-line="543">        <span class="n">ext_mapping</span><span class="p">,</span>
-</span><span data-line="544">        <span class="n">key</span><span class="o">=</span><span class="n">identity</span><span class="p">,</span>
-</span><span data-line="545">        <span class="n">not_found_sentinel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># TODO</span>
-</span><span data-line="546">    <span class="p">)</span>
-</span><span data-line="547">    <span class="k">if</span> <span class="n">decoder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="548">        <span class="c1"># pluck out any key-value pairs of extra_decoder_kwargs whose names are</span>
-</span><span data-line="549">        <span class="c1"># arguments of decoder. (This is needed since extra_decoder_kwargs can be</span>
-</span><span data-line="550">        <span class="c1"># servicing multiple decoders, and we don't want to pass arguments to the</span>
-</span><span data-line="551">        <span class="c1"># wrong decoder.)</span>
-</span><span data-line="552">        <span class="n">extra_decoder_kwargs</span> <span class="o">=</span> <span class="n">Sig</span><span class="p">(</span><span class="n">decoder</span><span class="p">)</span><span class="o">.</span><span class="n">map_arguments</span><span class="p">(</span>
-</span><span data-line="553">            <span class="p">(),</span> <span class="n">extra_decoder_kwargs</span><span class="p">,</span> <span class="n">allow_partial</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">allow_excess</span><span class="o">=</span><span class="kc">True</span>
-</span><span data-line="554">        <span class="p">)</span>
-</span><span data-line="555">        <span class="c1"># decode the data</span>
-</span><span data-line="556">        <span class="k">return</span> <span class="n">decoder</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_decoder_kwargs</span><span class="p">)</span>
-</span><span data-line="557">    <span class="k">else</span><span class="p">:</span>
-</span><span data-line="558">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Don't know how to handle extension: </span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+</span><span data-line="551"><span class="k">def</span><span class="w"> </span><span class="nf">resolve_to_dataframe</span><span class="p">(</span>
+</span><span data-line="552">    <span class="n">data</span><span class="p">,</span>
+</span><span data-line="553">    <span class="n">ext</span><span class="p">:</span> <span class="n">Extension</span><span class="p">,</span>
+</span><span data-line="554">    <span class="n">ext_mapping</span><span class="p">:</span> <span class="n">Mapping</span> <span class="o">=</span> <span class="n">extension_to_decoder</span><span class="p">,</span>
+</span><span data-line="555">    <span class="o">**</span><span class="n">extra_decoder_kwargs</span><span class="p">,</span>
+</span><span data-line="556"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+</span><span data-line="557"><span class="w">    </span><span class="sd">"""Get a dataframe from a (data, ext) pair"""</span>
+</span><span data-line="558">    <span class="k">if</span> <span class="n">ext</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"."</span><span class="p">):</span>
+</span><span data-line="559">        <span class="n">ext</span> <span class="o">=</span> <span class="n">ext</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+</span><span data-line="560">    <span class="n">decoder</span> <span class="o">=</span> <span class="n">key_func_mapping</span><span class="p">(</span>
+</span><span data-line="561">        <span class="n">ext</span><span class="p">,</span>
+</span><span data-line="562">        <span class="n">ext_mapping</span><span class="p">,</span>
+</span><span data-line="563">        <span class="n">key</span><span class="o">=</span><span class="n">identity</span><span class="p">,</span>
+</span><span data-line="564">        <span class="n">not_found_sentinel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># TODO</span>
+</span><span data-line="565">    <span class="p">)</span>
+</span><span data-line="566">    <span class="k">if</span> <span class="n">decoder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="567">        <span class="c1"># pluck out any key-value pairs of extra_decoder_kwargs whose names are</span>
+</span><span data-line="568">        <span class="c1"># arguments of decoder. (This is needed since extra_decoder_kwargs can be</span>
+</span><span data-line="569">        <span class="c1"># servicing multiple decoders, and we don't want to pass arguments to the</span>
+</span><span data-line="570">        <span class="c1"># wrong decoder.)</span>
+</span><span data-line="571">        <span class="n">extra_decoder_kwargs</span> <span class="o">=</span> <span class="n">Sig</span><span class="p">(</span><span class="n">decoder</span><span class="p">)</span><span class="o">.</span><span class="n">map_arguments</span><span class="p">(</span>
+</span><span data-line="572">            <span class="p">(),</span> <span class="n">extra_decoder_kwargs</span><span class="p">,</span> <span class="n">allow_partial</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">allow_excess</span><span class="o">=</span><span class="kc">True</span>
+</span><span data-line="573">        <span class="p">)</span>
+</span><span data-line="574">        <span class="c1"># decode the data</span>
+</span><span data-line="575">        <span class="k">return</span> <span class="n">decoder</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_decoder_kwargs</span><span class="p">)</span>
+</span><span data-line="576">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="577">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Don't know how to handle extension: </span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
-</span><span data-line="559">
-</span><span data-line="560">
-</span><span data-line="561"><span class="n">df_from_data_given_ext</span> <span class="o">=</span> <span class="n">resolve_to_dataframe</span>  <span class="c1"># back-compatibility alias</span>
-</span><span data-line="562">
-</span><span data-line="563">
+</span><span data-line="578">
+</span><span data-line="579">
+</span><span data-line="580"><span class="n">df_from_data_given_ext</span> <span class="o">=</span> <span class="n">resolve_to_dataframe</span>  <span class="c1"># back-compatibility alias</span>
+</span><span data-line="581">
+</span><span data-line="582">
 <div class="viewcode-block" id="df_from_data_according_to_key">
 <a class="viewcode-back" href="../../_autosummary/tabled.wrappers.html#tabled.wrappers.df_from_data_according_to_key">[docs]</a>
-</span><span data-line="564"><span class="k">def</span><span class="w"> </span><span class="nf">df_from_data_according_to_key</span><span class="p">(</span>
-</span><span data-line="565">    <span class="n">data</span><span class="p">:</span> <span class="n">Obj</span><span class="p">,</span> <span class="n">mapping</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Extension</span><span class="p">,</span> <span class="n">DfDecoder</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="n">KT</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_decoder_kwargs</span>
-</span><span data-line="566"><span class="p">):</span>
-</span><span data-line="567"><span class="w">    </span><span class="sd">"""Get a dataframe from a (data, mapping, key) triple"""</span>
-</span><span data-line="568">    <span class="n">decoder</span> <span class="o">=</span> <span class="n">key_func_mapping</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">not_found_sentinel</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span data-line="569">    <span class="k">if</span> <span class="n">decoder</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="570">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Don't know how to handle key: </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="571">    <span class="k">return</span> <span class="n">decoder</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_decoder_kwargs</span><span class="p">)</span></div>
+</span><span data-line="583"><span class="k">def</span><span class="w"> </span><span class="nf">df_from_data_according_to_key</span><span class="p">(</span>
+</span><span data-line="584">    <span class="n">data</span><span class="p">:</span> <span class="n">Obj</span><span class="p">,</span> <span class="n">mapping</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Extension</span><span class="p">,</span> <span class="n">DfDecoder</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="n">KT</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_decoder_kwargs</span>
+</span><span data-line="585"><span class="p">):</span>
+</span><span data-line="586"><span class="w">    </span><span class="sd">"""Get a dataframe from a (data, mapping, key) triple"""</span>
+</span><span data-line="587">    <span class="n">decoder</span> <span class="o">=</span> <span class="n">key_func_mapping</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">not_found_sentinel</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span data-line="588">    <span class="k">if</span> <span class="n">decoder</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="589">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Don't know how to handle key: </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="590">    <span class="k">return</span> <span class="n">decoder</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">extra_decoder_kwargs</span><span class="p">)</span></div>
 
-</span><span data-line="572">
-</span><span data-line="573">
-</span><span data-line="574"><span class="c1"># TODO: Implemented a plugin system (routing) for io resolution concern in disucssion #8</span>
-</span><span data-line="575"><span class="c1">#   See https://github.com/i2mint/tabled/discussions/8#discussion-7519188</span>
-</span><span data-line="576"><span class="c1">#   Just don't know if it's worth the complexity yet.</span>
-</span><span data-line="577"><span class="c1">#   If you find yourself editing default_io_resolver or specifying a lot of custom ones,</span>
-</span><span data-line="578"><span class="c1">#   it might be time to use the plugin system instead.</span>
-</span><span data-line="579">
-</span><span data-line="580"><span class="n">TableSrc</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">BinaryIO</span><span class="p">]</span>
-</span><span data-line="581"><span class="n">BinaryIOCaster</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">TableSrc</span><span class="p">],</span> <span class="n">BinaryIO</span><span class="p">]</span>
-</span><span data-line="582">
-</span><span data-line="583">
-</span><span data-line="584"><span class="c1"># TODO: Routing pattern!</span>
+</span><span data-line="591">
+</span><span data-line="592">
+</span><span data-line="593"><span class="c1"># TODO: Implemented a plugin system (routing) for io resolution concern in disucssion #8</span>
+</span><span data-line="594"><span class="c1">#   See https://github.com/i2mint/tabled/discussions/8#discussion-7519188</span>
+</span><span data-line="595"><span class="c1">#   Just don't know if it's worth the complexity yet.</span>
+</span><span data-line="596"><span class="c1">#   If you find yourself editing default_io_resolver or specifying a lot of custom ones,</span>
+</span><span data-line="597"><span class="c1">#   it might be time to use the plugin system instead.</span>
+</span><span data-line="598">
+</span><span data-line="599"><span class="n">TableSrc</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">BinaryIO</span><span class="p">]</span>
+</span><span data-line="600"><span class="n">BinaryIOCaster</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">TableSrc</span><span class="p">],</span> <span class="n">BinaryIO</span><span class="p">]</span>
+</span><span data-line="601">
+</span><span data-line="602">
+</span><span data-line="603"><span class="c1"># TODO: Routing pattern!</span>
 <div class="viewcode-block" id="default_io_resolver">
 <a class="viewcode-back" href="../../_autosummary/tabled.wrappers.html#tabled.wrappers.default_io_resolver">[docs]</a>
-</span><span data-line="585"><span class="k">def</span><span class="w"> </span><span class="nf">default_io_resolver</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="n">TableSrc</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BinaryIO</span><span class="p">:</span>
-</span><span data-line="586"><span class="w">    </span><span class="sd">"""Resolve `src` (a local path, an http(s)/graze URL, or bytes) to a binary file-like object."""</span>
-</span><span data-line="587">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-</span><span data-line="588">        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
-</span><span data-line="589">            <span class="k">return</span> <span class="nb">open</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span>
-</span><span data-line="590">        <span class="k">elif</span> <span class="n">get_protocol</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"http"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">}:</span>
-</span><span data-line="591">            <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-</span><span data-line="592">
-</span><span data-line="593">            <span class="k">return</span> <span class="n">BytesIO</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">src</span><span class="p">)</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
-</span><span data-line="594">        <span class="k">elif</span> <span class="n">get_protocol</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"graze"</span><span class="p">:</span>
-</span><span data-line="595">            <span class="kn">from</span><span class="w"> </span><span class="nn">graze</span><span class="w"> </span><span class="kn">import</span> <span class="n">graze</span>  <span class="c1"># pip install graze</span>
-</span><span data-line="596">
-</span><span data-line="597">            <span class="n">_</span><span class="p">,</span> <span class="n">url</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"://"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-</span><span data-line="598">            <span class="k">return</span> <span class="n">BytesIO</span><span class="p">(</span><span class="n">graze</span><span class="p">(</span><span class="n">url</span><span class="p">))</span>
-</span><span data-line="599">        <span class="k">else</span><span class="p">:</span>
-</span><span data-line="600">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Can't handle source: </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="601">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
-</span><span data-line="602">        <span class="k">return</span> <span class="n">BytesIO</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
-</span><span data-line="603">    <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">):</span>
-</span><span data-line="604">        <span class="k">return</span> <span class="n">src</span>
-</span><span data-line="605">    <span class="k">else</span><span class="p">:</span>
-</span><span data-line="606">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Can't handle source: </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+</span><span data-line="604"><span class="k">def</span><span class="w"> </span><span class="nf">default_io_resolver</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="n">TableSrc</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BinaryIO</span><span class="p">:</span>
+</span><span data-line="605"><span class="w">    </span><span class="sd">"""Resolve `src` (a local path, an http(s)/graze URL, or bytes) to a binary file-like object."""</span>
+</span><span data-line="606">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span data-line="607">        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+</span><span data-line="608">            <span class="k">return</span> <span class="nb">open</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span>
+</span><span data-line="609">        <span class="k">elif</span> <span class="n">get_protocol</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"http"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">}:</span>
+</span><span data-line="610">            <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+</span><span data-line="611">
+</span><span data-line="612">            <span class="k">return</span> <span class="n">BytesIO</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">src</span><span class="p">)</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+</span><span data-line="613">        <span class="k">elif</span> <span class="n">get_protocol</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"graze"</span><span class="p">:</span>
+</span><span data-line="614">            <span class="kn">from</span><span class="w"> </span><span class="nn">graze</span><span class="w"> </span><span class="kn">import</span> <span class="n">graze</span>  <span class="c1"># pip install graze</span>
+</span><span data-line="615">
+</span><span data-line="616">            <span class="n">_</span><span class="p">,</span> <span class="n">url</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"://"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span data-line="617">            <span class="k">return</span> <span class="n">BytesIO</span><span class="p">(</span><span class="n">graze</span><span class="p">(</span><span class="n">url</span><span class="p">))</span>
+</span><span data-line="618">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="619">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Can't handle source: </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="620">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+</span><span data-line="621">        <span class="k">return</span> <span class="n">BytesIO</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+</span><span data-line="622">    <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">):</span>
+</span><span data-line="623">        <span class="k">return</span> <span class="n">src</span>
+</span><span data-line="624">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="625">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Can't handle source: </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -817,7 +836,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=2b6ce006"></script>
+      <script src="../../_static/documentation_options.js?v=1c946a6c"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
