@@ -39,12 +39,13 @@ def test_dffiles_picks_the_format_from_the_extension(tmp_path):
 def test_dffiles_reads_the_tables_of_a_sqlite_database(tmp_path):
     import sqlite3
 
+    pytest.importorskip("duckdb")  # the SQLite reader uses it; not a declared dependency
     path = tmp_path / "db.sqlite"
     with sqlite3.connect(path) as conn:
         pd.DataFrame({"name": ["ann", "bob"], "age": [30, 40]}).to_sql("people", conn, index=False)
     tables = DfFiles(str(path))
-    assert "people" in set(tables)
-    assert tables["people"]["name"].tolist() == ["ann", "bob"]
+    assert "people.parquet" in set(tables)  # tables are exposed as parquet keys
+    assert tables["people.parquet"]["name"].tolist() == ["ann", "bob"]
 
 
 def test_collapse_then_expand_rows_round_trips():
