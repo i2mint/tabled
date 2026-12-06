@@ -180,7 +180,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="sqlite-database-support">
 <h2>SQLite Database Support<a class="headerlink" href="#sqlite-database-support" title="Link to this heading">#</a></h2>
-<p>Tabled provides seamless integration with SQLite databases through <code class="docutils literal notranslate"><span class="pre">DfFiles</span></code>:</p>
+<p>Tabled provides seamless integration with SQLite databases through <code class="docutils literal notranslate"><span class="pre">DfFiles</span></code>. Reading SQLite uses <a class="reference external" href="https://duckdb.org">DuckDB</a>, an optional dependency that the <code class="docutils literal notranslate"><span class="pre">sqlite</span></code> extra installs (<code class="docutils literal notranslate"><span class="pre">tabled[sqlite]</span></code>). Without it, the first SQLite read raises an error that says so.</p>
 <!-- wads-docs: skip placeholder database file my_database.db -->
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">tabled</span><span class="w"> </span><span class="kn">import</span> <span class="n">DfFiles</span>
 </span><span data-line="2">
@@ -605,7 +605,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 01:24 UTC from <a href="https://github.com/i2mint/tabled/commit/077a8ca5c6231565f5156fe839d5b695d8c3285f">077a8ca</a> (master) · tabled 0.1.34 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 07:02 UTC from <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c">b5af2ba</a> (master) · tabled 0.1.35 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -640,7 +640,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=8f14641f"></script>
+      <script src="_static/documentation_options.js?v=2b6ce006"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

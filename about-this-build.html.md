@@ -2,18 +2,16 @@
 
 # About this build
 
-This documentation was built on **2026-12-06 01:24 UTC** from commit <a href="https://github.com/i2mint/tabled/commit/077a8ca5c6231565f5156fe839d5b695d8c3285f"><code>077a8ca</code></a> on branch <code>master</code>, for **tabled 0.1.34** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 07:02 UTC** from commit <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c"><code>b5af2ba</code></a> on branch <code>master</code>, for **tabled 0.1.35** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.34) is behind the latest release on PyPI (0.1.35): `pip install tabled` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/tabled/commit/077a8ca5c6231565f5156fe839d5b695d8c3285f"><code>077a8ca5c6231565f5156fe839d5b695d8c3285f</code></a> |
+| Commit              | <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c"><code>b5af2bab29ca8561afbb85c399250048f3d8891c</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -24,9 +22,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/tabled</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/tabled/actions/runs/47592793981">47592793981</a>        |
+| Run          | <a href="https://github.com/i2mint/tabled/actions/runs/47620712323">47620712323</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>077a8ca5c6231565f5156fe839d5b695d8c3285f</code> (in the history of the built commit) |
+| Event commit | <code>b5af2bab29ca8561afbb85c399250048f3d8891c</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -51,13 +49,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/tabled/0.1.35/">0.1.35</a>, newer than the documented version (0.1.34).
+Latest release: <a href="https://pypi.org/project/tabled/0.1.35/">0.1.35</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/tabled && cd tabled
-git checkout 077a8ca5c6231565f5156fe839d5b695d8c3285f
+git checkout b5af2bab29ca8561afbb85c399250048f3d8891c
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

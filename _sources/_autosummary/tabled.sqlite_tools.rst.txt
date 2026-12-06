@@ -4,6 +4,12 @@ tabled.sqlite\_tools
 .. automodule:: tabled.sqlite_tools
 
    
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      SQLITE_EXTRA
+   
    .. rubric:: Functions
 
    .. autosummary::

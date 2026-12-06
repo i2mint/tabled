@@ -94,6 +94,7 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#tabled.sqlite_tools.SQLITE_EXTRA"><code class="docutils literal notranslate"><span class="pre">SQLITE_EXTRA</span></code></a></li>
 <li><a class="reference internal" href="#tabled.sqlite_tools.export_sqlite_query_to_parquet"><code class="docutils literal notranslate"><span class="pre">export_sqlite_query_to_parquet()</span></code></a></li>
 <li><a class="reference internal" href="#tabled.sqlite_tools.export_sqlite_to_dataframes"><code class="docutils literal notranslate"><span class="pre">export_sqlite_to_dataframes()</span></code></a></li>
 <li><a class="reference internal" href="#tabled.sqlite_tools.export_sqlite_to_dataframes_and_parquet"><code class="docutils literal notranslate"><span class="pre">export_sqlite_to_dataframes_and_parquet()</span></code></a></li>
@@ -150,6 +151,16 @@ extension for efficient data extraction.</p>
 </ul>
 <p>All functions use DuckDB’s sqlite_scanner extension which provides fast, efficient
 access to SQLite databases without loading the entire database into memory.</p>
+<p class="rubric">Module Attributes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#tabled.sqlite_tools.SQLITE_EXTRA" title="tabled.sqlite_tools.SQLITE_EXTRA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SQLITE_EXTRA</span></code></a></p></td>
+<td><p>The extra that installs what the SQLite readers need.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p class="rubric">Functions</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -169,6 +180,12 @@ access to SQLite databases without loading the entire database into memory.</p>
 </tbody>
 </table>
 </div>
+<dl class="py data">
+<dt class="sig sig-object py" id="tabled.sqlite_tools.SQLITE_EXTRA">
+<span class="sig-prename descclassname"><span class="pre">tabled.sqlite_tools.</span></span><span class="sig-name descname"><span class="pre">SQLITE_EXTRA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'sqlite'</span></span><a class="headerlink" href="#tabled.sqlite_tools.SQLITE_EXTRA" title="Link to this definition">#</a></dt>
+<dd><p>The extra that installs what the SQLite readers need.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="tabled.sqlite_tools.export_sqlite_query_to_parquet">
 <span class="sig-prename descclassname"><span class="pre">tabled.sqlite_tools.</span></span><span class="sig-name descname"><span class="pre">export_sqlite_query_to_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sqlite_db_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'src'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ZSTD'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">install_extensions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tabled/sqlite_tools.html#export_sqlite_query_to_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tabled.sqlite_tools.export_sqlite_query_to_parquet" title="Link to this definition">#</a></dt>
@@ -325,7 +342,7 @@ If None, only DataFrames are returned.</p></li>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=8f14641f"></script>
+      <script src="../_static/documentation_options.js?v=2b6ce006"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

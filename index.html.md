@@ -48,7 +48,7 @@ If you still read documentation with your own eyes, the rest of this README is w
 
 ## SQLite Database Support
 
-Tabled provides seamless integration with SQLite databases through `DfFiles`:
+Tabled provides seamless integration with SQLite databases through `DfFiles`. Reading SQLite uses [DuckDB](https://duckdb.org), an optional dependency that the `sqlite` extra installs (`tabled[sqlite]`). Without it, the first SQLite read raises an error that says so.
 
 <!-- wads-docs: skip placeholder database file my_database.db -->
 ```python

@@ -1,4 +1,4 @@
-> built 2026-12-06 01:24 UTC from 077a8ca (master) · tabled 0.1.34. Details: build_info.json
+> built 2026-12-06 07:02 UTC from b5af2ba (master) · tabled 0.1.35. Details: build_info.json
 
 # index.html.md
 
@@ -52,7 +52,7 @@ If you still read documentation with your own eyes, the rest of this README is w
 
 ## SQLite Database Support
 
-Tabled provides seamless integration with SQLite databases through `DfFiles`:
+Tabled provides seamless integration with SQLite databases through `DfFiles`. Reading SQLite uses [DuckDB](https://duckdb.org), an optional dependency that the `sqlite` extra installs (`tabled[sqlite]`). Without it, the first SQLite read raises an error that says so.
 
 <!-- wads-docs: skip placeholder database file my_database.db -->
 ```python
@@ -1724,6 +1724,11 @@ Key functions:
 All functions use DuckDB’s sqlite_scanner extension which provides fast, efficient
 access to SQLite databases without loading the entire database into memory.
 
+### Module Attributes
+
+| [`SQLITE_EXTRA`](_autosummary/tabled.sqlite_tools.html.md#tabled.sqlite_tools.SQLITE_EXTRA)   | The extra that installs what the SQLite readers need.   |
+|-----------------------------------------------------------------|---------------------------------------------------------|
+
 ### Functions
 
 | [`export_sqlite_query_to_parquet`](_autosummary/tabled.sqlite_tools.html.md#tabled.sqlite_tools.export_sqlite_query_to_parquet)(...[, ...])      | Export an arbitrary SQL query (against the attached SQLite DB) to a Parquet file.   |
@@ -1731,6 +1736,10 @@ access to SQLite databases without loading the entire database into memory.
 | [`export_sqlite_to_dataframes`](_autosummary/tabled.sqlite_tools.html.md#tabled.sqlite_tools.export_sqlite_to_dataframes)(sqlite_db_file, \*) | Export tables from SQLite to pandas DataFrames using DuckDB + sqlite_scanner.       |
 | [`export_sqlite_to_dataframes_and_parquet`](_autosummary/tabled.sqlite_tools.html.md#tabled.sqlite_tools.export_sqlite_to_dataframes_and_parquet)(...)    | Export SQLite tables to both DataFrames and Parquet files.                          |
 | [`export_sqlite_to_parquet`](_autosummary/tabled.sqlite_tools.html.md#tabled.sqlite_tools.export_sqlite_to_parquet)(sqlite_db_file, ...)   | Export tables from a SQLite .db file to Parquet using DuckDB + sqlite_scanner.      |
+
+### tabled.sqlite_tools.SQLITE_EXTRA *= 'sqlite'*
+
+The extra that installs what the SQLite readers need.
 
 ### tabled.sqlite_tools.export_sqlite_query_to_parquet(sqlite_db_file, out_path, , query, schema='src', compression='ZSTD', install_extensions=True, verbose=False)
 
@@ -2736,18 +2745,16 @@ True
 
 # About this build
 
-This documentation was built on **2026-12-06 01:24 UTC** from commit <a href="https://github.com/i2mint/tabled/commit/077a8ca5c6231565f5156fe839d5b695d8c3285f"><code>077a8ca</code></a> on branch <code>master</code>, for **tabled 0.1.34** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 07:02 UTC** from commit <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c"><code>b5af2ba</code></a> on branch <code>master</code>, for **tabled 0.1.35** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.34) is behind the latest release on PyPI (0.1.35): `pip install tabled` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/tabled/commit/077a8ca5c6231565f5156fe839d5b695d8c3285f"><code>077a8ca5c6231565f5156fe839d5b695d8c3285f</code></a> |
+| Commit              | <a href="https://github.com/i2mint/tabled/commit/b5af2bab29ca8561afbb85c399250048f3d8891c"><code>b5af2bab29ca8561afbb85c399250048f3d8891c</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -2758,9 +2765,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/tabled</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/tabled/actions/runs/47592793981">47592793981</a>        |
+| Run          | <a href="https://github.com/i2mint/tabled/actions/runs/47620712323">47620712323</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>077a8ca5c6231565f5156fe839d5b695d8c3285f</code> (in the history of the built commit) |
+| Event commit | <code>b5af2bab29ca8561afbb85c399250048f3d8891c</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -2785,13 +2792,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/tabled/0.1.35/">0.1.35</a>, newer than the documented version (0.1.34).
+Latest release: <a href="https://pypi.org/project/tabled/0.1.35/">0.1.35</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/tabled && cd tabled
-git checkout 077a8ca5c6231565f5156fe839d5b695d8c3285f
+git checkout b5af2bab29ca8561afbb85c399250048f3d8891c
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
