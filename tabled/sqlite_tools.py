@@ -23,6 +23,24 @@ import pandas as pd
 
 DFLT_VERBOSE = False
 
+#: The extra that installs what the SQLite readers need.
+SQLITE_EXTRA = "sqlite"
+
+
+def _import_duckdb():
+    """Import ``duckdb`` (an optional dependency), or fail saying how to get it."""
+    try:
+        import duckdb
+    except ModuleNotFoundError as e:
+        if e.name != "duckdb":
+            raise
+        raise ModuleNotFoundError(
+            "Reading SQLite databases needs duckdb, an optional dependency. "
+            f"Install the extra: pip install 'tabled[{SQLITE_EXTRA}]' (or just duckdb).",
+            name="duckdb",
+        ) from e
+    return duckdb
+
 # Core / standard SQLite database extensions
 SQLITE_EXTENSIONS_CORE = [
     ".db",
@@ -88,7 +106,7 @@ def export_sqlite_to_dataframes(
     Dict[str, pd.DataFrame]
         Dictionary mapping table names to DataFrames.
     """
-    import duckdb
+    duckdb = _import_duckdb()
 
     # Verbose logging helper
     clog = (lambda *args: print(*args)) if verbose else (lambda *args: None)
@@ -179,7 +197,7 @@ def export_sqlite_to_parquet(
     Path
         The output directory (resolved).
     """
-    import duckdb
+    duckdb = _import_duckdb()
 
     # Verbose logging helper
     clog = (lambda *args: print(*args)) if verbose else (lambda *args: None)
@@ -271,7 +289,7 @@ def export_sqlite_query_to_parquet(
                 query="SELECT from_id AS source, to_id AS target, weight FROM edges",
             )
     """
-    import duckdb
+    duckdb = _import_duckdb()
 
     # Verbose logging helper
     clog = (lambda *args: print(*args)) if verbose else (lambda *args: None)
@@ -386,7 +404,7 @@ def export_sqlite_to_dataframes_and_parquet(
     tuple[Dict[str, pd.DataFrame], Optional[Path]]
         (dataframes_dict, output_directory_path_or_none)
     """
-    import duckdb
+    duckdb = _import_duckdb()
 
     # Verbose logging helper
     clog = (lambda *args: print(*args)) if verbose else (lambda *args: None)

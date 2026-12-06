@@ -39,7 +39,7 @@ def test_dffiles_picks_the_format_from_the_extension(tmp_path):
 def test_dffiles_reads_the_tables_of_a_sqlite_database(tmp_path):
     import sqlite3
 
-    pytest.importorskip("duckdb")  # the SQLite reader uses it; not a declared dependency
+    pytest.importorskip("duckdb")  # the `sqlite` extra (also in `test`)
     path = tmp_path / "db.sqlite"
     with sqlite3.connect(path) as conn:
         pd.DataFrame({"name": ["ann", "bob"], "age": [30, 40]}).to_sql("people", conn, index=False)
@@ -102,3 +102,15 @@ def test_coerce_json_columns_parses_json_strings():
     out = coerce_json_columns(df)
     assert out["j"].tolist() == [{"a": 1}, {"a": 2}]
     assert out["s"].tolist() == ["x", "y"]
+
+
+def test_a_sqlite_read_without_duckdb_says_how_to_install_it(tmp_path, monkeypatch):
+    import sqlite3
+    import sys
+
+    path = tmp_path / "db.sqlite"
+    with sqlite3.connect(path) as conn:
+        pd.DataFrame({"a": [1]}).to_sql("t", conn, index=False)
+    monkeypatch.setitem(sys.modules, "duckdb", None)  # `import duckdb` now fails
+    with pytest.raises(ModuleNotFoundError, match=r"\[sqlite\]"):
+        list(DfFiles(str(path)))
