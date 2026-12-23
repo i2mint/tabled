@@ -549,25 +549,39 @@ extension_based_wrap.dflt_extension_to_encoder = extension_to_encoder
 
 
 def _reader_kwargs(decoder, kwargs: dict) -> dict:
-    """The items of ``kwargs`` that ``decoder``'s reader takes as keyword arguments.
+    """The items of ``kwargs`` that ``decoder``'s reader declares as keyword arguments.
 
     A decoder made with ``read_from_bytes`` is a partial whose own signature ends in
-    ``**kwargs``: the names to look at are those of the reader it wraps. A reader
-    that takes ``**kwargs`` itself gets them all.
+    ``**kwargs``: the names to look at are those of the reader it wraps, less the one
+    the bytes go to. Options can serve several decoders (a folder of csv and parquet
+    files), so a reader only gets the names it declares, even if it also takes
+    ``**kwargs``.
 
     >>> import pandas as pd
     >>> _reader_kwargs(read_from_bytes(pd.read_csv), {'sep': ';', 'sheet_name': 'x'})
     {'sep': ';'}
+    >>> _reader_kwargs(read_from_bytes(pd.read_parquet), {'sep': ';', 'columns': ['a']})
+    {'columns': ['a']}
     """
-    reader = decoder
+    reader, buffer_name = decoder, None
     if isinstance(decoder, partial) and decoder.func is read_from_bytes and decoder.args:
         reader = decoder.args[0]
-    params = Sig(reader).params
-    if any(p.kind is p.VAR_KEYWORD for p in params):
-        return dict(kwargs)
+        buffer_name = decoder.keywords.get("buffer_arg_name")
+        if buffer_name is None:
+            position = decoder.keywords.get("buffer_arg_position", 0)
+            positional = [
+                p.name
+                for p in Sig(reader).params
+                if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
+            ]
+            if 0 <= position < len(positional):
+                buffer_name = positional[position]
     names = {
-        p.name for p in params if p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)
+        p.name
+        for p in Sig(reader).params
+        if p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)
     }
+    names.discard(buffer_name)
     return {k: v for k, v in kwargs.items() if k in names}
 
 
