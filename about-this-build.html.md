@@ -1,15 +1,17 @@
 # About this build
 
-This documentation was built on **2026-12-23 15:36 UTC** from commit 98d274b on branch master, for **tabled 0.1.37** (from pyproject.toml).
+This documentation was built on **2026-12-23 15:41 UTC** from commit 7b54fca on branch master, for **tabled 0.1.38** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.38) is behind the latest release on PyPI (0.1.39): `pip install tabled` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 98d274bb6fcc2cb6dc1b590a9b3f1dda60a7a8fd |
+| Commit              | 7b54fca812c1110e96d9f91ed1fc4dde5769b021 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -20,9 +22,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/tabled                                                                 |
-| Run          | 51370133349                                                                   |
+| Run          | 51371399427                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 98d274bb6fcc2cb6dc1b590a9b3f1dda60a7a8fd (in the history of the built commit) |
+| Event commit | 7b54fca812c1110e96d9f91ed1fc4dde5769b021 (in the history of the built commit) |
 
 ## Tools
 
@@ -47,13 +49,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.37, the same as the documented version.
+Latest release: 0.1.39, newer than the documented version (0.1.38).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/tabled && cd tabled
-git checkout 98d274bb6fcc2cb6dc1b590a9b3f1dda60a7a8fd
+git checkout 7b54fca812c1110e96d9f91ed1fc4dde5769b021
 pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
