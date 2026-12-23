@@ -35,7 +35,7 @@ Render `dfs` (a DataFrame, a mapping, or an iterable of DataFrames) to PDF bytes
 
 Requires the optional `weasyprint` dependency.
 
-### tabled.html.get_tables_from_url(url, , url_to_html='requests', filt=None, encoding='utf-8', \*\*tables_from_html_kwargs)
+### tabled.html.get_tables_from_url(url, `*`, url_to_html='requests', filt=None, encoding='utf-8', \*\*tables_from_html_kwargs)
 
 Get’s a list of pandas dataframes from tables scraped from a url.
 Note that this will only work with static pages. If the html needs to be rendered dynamically,

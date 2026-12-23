@@ -30,7 +30,7 @@ General-purpose utilities for working with DataFrames, dicts, and byte decoding.
 | [`PandasJSONEncoder`](#tabled.util.PandasJSONEncoder)(\*[, skipkeys, ...])   | A custom JSON encoder that can handle pandas and numpy types more robustly, even if they appear within nested data structures.   |
 |-------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
 
-### *class* tabled.util.PandasJSONEncoder(, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
+### *class* tabled.util.PandasJSONEncoder(`*`, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
 
 Bases: [`JSONEncoder`](https://docs.python.org/3/library/json.html#json.JSONEncoder)
 
@@ -82,7 +82,7 @@ even if they appear within nested data structures.
 
 Convert `obj` (a pandas/numpy value the default encoder can’t handle) to a JSON-safe value.
 
-### tabled.util.auto_decode_bytes(b, , try_first_bytes=(1000000.0, 10000000.0, 100000000.0), encoding='utf-8', verbose=False)
+### tabled.util.auto_decode_bytes(b, `*`, try_first_bytes=(1000000.0, 10000000.0, 100000000.0), encoding='utf-8', verbose=False)
 
 Decode a byte sequence into a string, trying charset_normalizer gueses if fails.
 
@@ -158,7 +158,7 @@ Trying encoding: 'cp1125'
 'Special characters: А г е й о'
 ```
 
-### tabled.util.breadth_first_traversal(graph, start_node, , yield_edges=False)
+### tabled.util.breadth_first_traversal(graph, start_node, `*`, yield_edges=False)
 
 Yields nodes starting from the root node, expanding to neighbors recursively,
 using breadth-first search, without repeating nodes.
@@ -258,7 +258,7 @@ Join `column_name` and `key` with `sep` (e.g. `"X"`, `"a"`, `"."` -> `"X.a"`).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### tabled.util.duplicate_groups(df, subset, , output='dataframe', keep_indices=True)
+### tabled.util.duplicate_groups(df, subset, `*`, output='dataframe', keep_indices=True)
 
 Get a DataFrame containing rows that have duplicate values for subset of columns.
 

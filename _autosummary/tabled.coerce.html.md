@@ -44,7 +44,7 @@ would be expensive, and robust to mixed or partially malformed data.
 | [`is_json_string`](#tabled.coerce.is_json_string)(value)                           | Check if a value looks like a JSON-encoded string.                  |
 | [`parse_json_safe`](#tabled.coerce.parse_json_safe)(value)                          | Parse a JSON string, returning the original value if parsing fails. |
 
-### tabled.coerce.coerce_dataframe_columns(df, condition, transform, columns=None, , sample_size=100, threshold=0.8, verbose=False)
+### tabled.coerce.coerce_dataframe_columns(df, condition, transform, columns=None, `*`, sample_size=100, threshold=0.8, verbose=False)
 
 Conditionally coerce columns in a DataFrame.
 
@@ -110,7 +110,7 @@ to their Python equivalents (lists or dicts).
 [1]
 ```
 
-### tabled.coerce.coerce_json_columns(df, columns=None, , verbose=False, \*\*kwargs)
+### tabled.coerce.coerce_json_columns(df, columns=None, `*`, verbose=False, \*\*kwargs)
 
 Coerce JSON string columns in a DataFrame to Python objects.
 
@@ -172,7 +172,7 @@ configured for the common case of columns containing JSON list strings.
 ['a', 'b']
 ```
 
-### tabled.coerce.coerce_series_conditionally(series, condition, transform, , sample_size=100, threshold=0.8)
+### tabled.coerce.coerce_series_conditionally(series, condition, transform, `*`, sample_size=100, threshold=0.8)
 
 Conditionally transform a pandas Series based on sampled values.
 

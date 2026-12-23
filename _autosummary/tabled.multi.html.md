@@ -113,7 +113,7 @@ Cast to an iterable of dataframes.
 * **Return type:**
   [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[`DataFrame`]
 
-### tabled.multi.execute_commands(commands, scope, interpreter_map, , extra_scope=None)
+### tabled.multi.execute_commands(commands, scope, interpreter_map, `*`, extra_scope=None)
 
 Carries `commands` operations out with tables taken from `scope`.
 

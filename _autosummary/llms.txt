@@ -2,7 +2,6 @@
 
 > A (key-value) data-object-layer to get (pandas) tables from a variety of sources with ease
 
-
 ## Pages in this subsection
 
 - [tabled](tabled.html.md): A data-object-layer package for accessing pandas DataFrames from various sources.

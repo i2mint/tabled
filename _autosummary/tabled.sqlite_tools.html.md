@@ -32,7 +32,7 @@ access to SQLite databases without loading the entire database into memory.
 
 The extra that installs what the SQLite readers need.
 
-### tabled.sqlite_tools.export_sqlite_query_to_parquet(sqlite_db_file, out_path, , query, schema='src', compression='ZSTD', install_extensions=True, verbose=False)
+### tabled.sqlite_tools.export_sqlite_query_to_parquet(sqlite_db_file, out_path, `*`, query, schema='src', compression='ZSTD', install_extensions=True, verbose=False)
 
 Export an arbitrary SQL query (against the attached SQLite DB) to a Parquet file.
 
@@ -55,7 +55,7 @@ export_sqlite_query_to_parquet(
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### tabled.sqlite_tools.export_sqlite_to_dataframes(sqlite_db_file, , tables=None, schema='src', install_extensions=True, verbose=False)
+### tabled.sqlite_tools.export_sqlite_to_dataframes(sqlite_db_file, `*`, tables=None, schema='src', install_extensions=True, verbose=False)
 
 Export tables from SQLite to pandas DataFrames using DuckDB + sqlite_scanner.
 
@@ -70,7 +70,7 @@ Export tables from SQLite to pandas DataFrames using DuckDB + sqlite_scanner.
 * **Return type:**
   [`Dict`](https://docs.python.org/3/library/typing.html#typing.Dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), `DataFrame`]
 
-### tabled.sqlite_tools.export_sqlite_to_dataframes_and_parquet(sqlite_db_file, out_dir=None, , tables=None, schema='src', compression='ZSTD', overwrite=True, install_extensions=True, verbose=False)
+### tabled.sqlite_tools.export_sqlite_to_dataframes_and_parquet(sqlite_db_file, out_dir=None, `*`, tables=None, schema='src', compression='ZSTD', overwrite=True, install_extensions=True, verbose=False)
 
 Export SQLite tables to both DataFrames and Parquet files.
 
@@ -94,7 +94,7 @@ and optionally saves them to Parquet files in a single operation.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Dict`](https://docs.python.org/3/library/typing.html#typing.Dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), `DataFrame`], [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]]
 
-### tabled.sqlite_tools.export_sqlite_to_parquet(sqlite_db_file, out_dir, , tables=None, schema='src', compression='ZSTD', overwrite=True, install_extensions=True, verbose=False)
+### tabled.sqlite_tools.export_sqlite_to_parquet(sqlite_db_file, out_dir, `*`, tables=None, schema='src', compression='ZSTD', overwrite=True, install_extensions=True, verbose=False)
 
 Export tables from a SQLite .db file to Parquet using DuckDB + sqlite_scanner.
 

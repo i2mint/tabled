@@ -94,7 +94,7 @@ Print information about a DataFrame.
 True
 ```
 
-### tabled.diagnose.register_info_func(name, func, , overwrite=False)
+### tabled.diagnose.register_info_func(name, func, `*`, overwrite=False)
 
 Register a new info function in the default info functions dictionary.
 
