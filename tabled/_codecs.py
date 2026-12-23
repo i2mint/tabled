@@ -312,12 +312,8 @@ with ignore_import_errors:
         return df
 
     # Register the SPSS codec
-    # replaces the plain pandas.read_spss decoder: this one keeps the metadata
-    add_extension_codec(
-        extension="sav",
-        decoder=sav_bytes_to_dataframe,
-        overwrite=True,
-    )
+    # Not registered: 'sav' already decodes with pandas.read_spss (tabled.wrappers),
+    # which keeps the metadata in df.attrs and applies the value labels.
 
 # SAS Files (.sas7bdat) (requires: pyreadstat)
 with ignore_import_errors:

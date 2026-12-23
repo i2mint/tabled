@@ -1,33 +1,39 @@
 """Optional codecs register on import, whichever of their dependencies are installed."""
 
+import os
 import subprocess
 import sys
 import textwrap
+from pathlib import Path
 
 import pytest
 
 
 def test_import_with_pyreadstat_installed():
-    # 'sav' has a pandas decoder already; registering the pyreadstat one must not
-    # make ``import tabled`` fail (a stand-in module plays pyreadstat)
+    # 'sav' has a pandas decoder already; the pyreadstat block must not make
+    # ``import tabled`` fail (a stand-in module plays pyreadstat)
     code = textwrap.dedent(
         """
         import sys, types
         fake = types.ModuleType("pyreadstat")
-        import pandas as pd
-        fake.read_sav = lambda buffer: (pd.DataFrame({"a": [1]}), "the metadata")
+        fake.read_sav = lambda buffer: None
         sys.modules["pyreadstat"] = fake
         import tabled
         from tabled.wrappers import extension_to_decoder
-        df = extension_to_decoder["sav"](b"x")
-        assert df.pyreadstat_metadata == "the metadata", "not the pyreadstat decoder"
+        assert "sav" in extension_to_decoder
         """
     )
+    repo_root = Path(__file__).resolve().parents[2]  # the code under test
+    env = {**os.environ, "PYTHONPATH": str(repo_root)}
     result = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True, timeout=120
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        timeout=120,
+        cwd=repo_root,
+        env=env,
     )
     assert result.returncode == 0, result.stderr[-2000:]
-
 
 
 @pytest.mark.parametrize("extension", ["arrow", "mat"])
