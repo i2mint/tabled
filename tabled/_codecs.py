@@ -338,9 +338,7 @@ with ignore_import_errors:
         return df
 
     # Register the SAS codec
-    add_extension_codec(
-        extension="sas7bdat", decoder=sas_bytes_to_dataframe
-    )
+    add_extension_codec(extension="sas7bdat", decoder=sas_bytes_to_dataframe)
 
 # STATA Files (.dta) with additional options (requires: pyreadstat)
 with ignore_import_errors:
@@ -367,9 +365,7 @@ with ignore_import_errors:
         return df
 
     # Register the enhanced STATA codec
-    add_extension_codec(
-        extension="dta_meta", decoder=stata_bytes_to_dataframe
-    )
+    add_extension_codec(extension="dta_meta", decoder=stata_bytes_to_dataframe)
 
 # Avro files (.avro) (requires: fastavro)
 with ignore_import_errors:
