@@ -564,7 +564,11 @@ def _reader_kwargs(decoder, kwargs: dict) -> dict:
     {'columns': ['a']}
     """
     reader, buffer_name = decoder, None
-    if isinstance(decoder, partial) and decoder.func is read_from_bytes and decoder.args:
+    if (
+        isinstance(decoder, partial)
+        and decoder.func is read_from_bytes
+        and decoder.args
+    ):
         reader = decoder.args[0]
         buffer_name = decoder.keywords.get("buffer_arg_name")
         if buffer_name is None:
