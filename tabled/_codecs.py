@@ -6,7 +6,6 @@ Each codec section is wrapped in a try-except block to gracefully handle missing
 """
 
 from contextlib import suppress
-from dol.util import read_from_bytes, written_bytes
 from functools import partial
 from tabled.wrappers import add_extension_codec
 
@@ -285,8 +284,8 @@ with ignore_import_errors:
     # Register the .mat codec
     add_extension_codec(
         extension="mat",
-        encoder=written_bytes(dataframe_to_mat_bytes),
-        decoder=read_from_bytes(mat_bytes_to_dataframe),
+        encoder=dataframe_to_mat_bytes,
+        decoder=mat_bytes_to_dataframe,
     )
 
 
@@ -313,9 +312,8 @@ with ignore_import_errors:
         return df
 
     # Register the SPSS codec
-    add_extension_codec(
-        extension="sav", decoder=read_from_bytes(sav_bytes_to_dataframe)
-    )
+    # Not registered: 'sav' already decodes with pandas.read_spss (tabled.wrappers),
+    # which keeps the metadata in df.attrs and applies the value labels.
 
 # SAS Files (.sas7bdat) (requires: pyreadstat)
 with ignore_import_errors:
@@ -341,7 +339,7 @@ with ignore_import_errors:
 
     # Register the SAS codec
     add_extension_codec(
-        extension="sas7bdat", decoder=read_from_bytes(sas_bytes_to_dataframe)
+        extension="sas7bdat", decoder=sas_bytes_to_dataframe
     )
 
 # STATA Files (.dta) with additional options (requires: pyreadstat)
@@ -370,7 +368,7 @@ with ignore_import_errors:
 
     # Register the enhanced STATA codec
     add_extension_codec(
-        extension="dta_meta", decoder=read_from_bytes(stata_bytes_to_dataframe)
+        extension="dta_meta", decoder=stata_bytes_to_dataframe
     )
 
 # Avro files (.avro) (requires: fastavro)
@@ -429,8 +427,8 @@ with ignore_import_errors:
     # Register the Avro codec
     add_extension_codec(
         extension="avro",
-        encoder=written_bytes(dataframe_to_avro_bytes),
-        decoder=read_from_bytes(avro_bytes_to_dataframe),
+        encoder=dataframe_to_avro_bytes,
+        decoder=avro_bytes_to_dataframe,
     )
 
 # Arrow files (.arrow) (requires: pyarrow)
@@ -470,6 +468,6 @@ with ignore_import_errors:
     # Register the Arrow codec
     add_extension_codec(
         extension="arrow",
-        encoder=written_bytes(dataframe_to_arrow_bytes),
-        decoder=read_from_bytes(arrow_bytes_to_dataframe),
+        encoder=dataframe_to_arrow_bytes,
+        decoder=arrow_bytes_to_dataframe,
     )
