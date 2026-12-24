@@ -38,6 +38,12 @@ test = [
     "duckdb",
 ]
 
+# The source package holds what is needed to build and test, not the working notebooks.
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/misc",
+]
+
 [tool.ruff]
 line-length = 88
 target-version = "py310"
