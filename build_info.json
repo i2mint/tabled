@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T15:41:29Z",
+  "built_at": "2026-12-24T17:26:58Z",
   "package": {
     "name": "tabled",
-    "version": "0.1.38",
+    "version": "0.1.39",
     "display_name": "tabled",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "7b54fca812c1110e96d9f91ed1fc4dde5769b021",
-    "short_commit": "7b54fca",
+    "commit": "ae218e1ffeddcb158671aa59824cc1d1fc40fc55",
+    "short_commit": "ae218e1",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/tabled",
-    "commit_url": "https://github.com/i2mint/tabled/commit/7b54fca812c1110e96d9f91ed1fc4dde5769b021",
+    "commit_url": "https://github.com/i2mint/tabled/commit/ae218e1ffeddcb158671aa59824cc1d1fc40fc55",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/tabled",
-    "sha": "7b54fca812c1110e96d9f91ed1fc4dde5769b021",
+    "sha": "ae218e1ffeddcb158671aa59824cc1d1fc40fc55",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "51371399427",
-    "run_url": "https://github.com/i2mint/tabled/actions/runs/51371399427",
+    "run_id": "51634068947",
+    "run_url": "https://github.com/i2mint/tabled/actions/runs/51634068947",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.28",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.39",
+    "latest": "0.1.40",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/tabled && cd tabled\ngit checkout 7b54fca812c1110e96d9f91ed1fc4dde5769b021\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/tabled && cd tabled\ngit checkout ae218e1ffeddcb158671aa59824cc1d1fc40fc55\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.38) is behind the latest release on PyPI (0.1.39): `pip install tabled` gives newer code than these docs describe."
+      "The documented version (0.1.39) is behind the latest release on PyPI (0.1.40): `pip install tabled` gives newer code than these docs describe."
     ]
   }
 }
